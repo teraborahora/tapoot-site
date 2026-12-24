@@ -1,0 +1,33 @@
+name: نشر فيديو Tapoot Studio
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "مسار الفيديو داخل المستودع"
+        required: true
+      title:
+        description: "عنوان الفيديو"
+        required: true
+      privacy:
+        description: "مستوى الخصوصية"
+        required: false
+        default: "SELF_ONLY"
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: اختبار الناشر
+        run: node publisher/test.mjs
+      - name: النشر عبر TikTok الرسمي
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          VIDEO: ${{ inputs.video }}
+          TITLE: ${{ inputs.title }}
+          PRIVACY: ${{ inputs.privacy }}
+        run: node publisher/run.mjs
