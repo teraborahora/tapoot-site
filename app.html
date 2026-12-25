@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — Tapoot Studio</title>
+<meta name="description" content="Tapoot Studio dashboard: connect TikTok, choose or upload an original video, edit caption, privacy and AI disclosure, schedule, and publish through the Content Posting API.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="logo-mark">▶</span> Tapoot Studio</a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</div></header>
+
+<main class="wrap studio">
+  <div class="studio-head">
+    <div>
+      <h1 style="font-size:2.1rem;margin:0">Studio dashboard</h1>
+      <p class="lead" style="font-size:1rem">Connect TikTok, prepare an original video, review it, and publish to your own account.</p>
+      <p class="ar" dir="rtl" lang="ar">لوحة الاستوديو: اربط TikTok، جهّز فيديو أصلياً، راجعه، ثم انشره إلى حسابك.</p>
+    </div>
+    <button class="btn ghost" id="resetBtn" type="button">Reset saved drafts</button>
+  </div>
+
+  <div id="oauthBanner"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="statVideos">7</div><div class="l">Videos in library</div></div>
+    <div class="stat"><div class="n" id="statQueue">0</div><div class="l">Posts in queue</div></div>
+    <div class="stat"><div class="n" id="statDrafts">0</div><div class="l">Edited drafts saved</div></div>
+    <div class="stat"><div class="n" id="statConn">—</div><div class="l">TikTok connection</div></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="panel" id="connectPanel">
+        <h2>1 · Connect your TikTok account</h2>
+        <p class="sub">Sign-in happens on tiktok.com through TikTok Login Kit (OAuth). The studio never asks for your TikTok password.</p>
+        <div class="status"><span class="dot" id="connDot"></span><span id="connText">Not connected yet.</span></div>
+        <div id="connDetail" class="hint"></div>
+        <div class="cta-row" style="margin-top:14px">
+          <button class="btn primary" id="connectBtn" type="button">Connect TikTok</button>
+          <button class="btn" id="disconnectBtn" type="button" hidden>Disconnect</button>
+        </div>
+        <p class="hint">Requested scopes: <code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>. The authorization link is built in your browser with a random <code>state</code> value that is verified when TikTok sends you back here.</p>
+        <details><summary>Preview the authorization link</summary><pre class="payload" id="authPreview"></pre></details>
+      </section>
+
+      <section class="panel">
+        <h2>2 · Choose a video</h2>
+        <p class="sub">Original studio videos, 720×1280 with sound. Select one to edit its post.</p>
+        <div class="video-list" id="videoList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>…or upload your own video</h2>
+        <div class="upload" id="uploadBox">
+          <p style="margin:0 0 10px">Pick a video file from your device. It stays in your browser for preview and checks.</p>
+          <label class="btn cyan" for="fileInput">Choose video file</label>
+          <input type="file" id="fileInput" accept="video/*" hidden>
+          <div id="uploadInfo"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Publishing queue</h2>
+        <p class="sub">Confirmed posts wait here with their schedule. Cancel any of them before they are sent.</p>
+        <div id="queueList"><p class="hint">Queue is empty. Confirm a post in step 3 and it appears here.</p></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel" id="editorPanel">
+        <h2>3 · Edit, review and publish</h2>
+        <p class="sub">Selected: <strong id="selectedName">—</strong></p>
+
+        <label class="field" for="fTitle">Title</label>
+        <input type="text" id="fTitle" maxlength="90">
+        <div class="hint"><span id="titleCount">0</span>/90 characters</div>
+
+        <label class="field" for="fDesc">Description</label>
+        <textarea id="fDesc" maxlength="2200"></textarea>
+
+        <label class="field" for="fTags">Hashtags</label>
+        <input type="text" id="fTags" placeholder="#dreamworlds #original">
+        <div class="hint">Caption sent to TikTok: <span id="captionPreview"></span></div>
+
+        <label class="field" for="fPrivacy">Who can see this post?</label>
+        <select id="fPrivacy">
+          <option value="SELF_ONLY" selected>Only me (SELF_ONLY) — private</option>
+          <option value="MUTUAL_FOLLOW_FRIENDS">Friends we both follow (MUTUAL_FOLLOW_FRIENDS)</option>
+          <option value="FOLLOWER_OF_CREATOR">Followers (FOLLOWER_OF_CREATOR)</option>
+          <option value="PUBLIC_TO_EVERYONE">Everyone (PUBLIC_TO_EVERYONE)</option>
+        </select>
+        <div class="hint">Private is the default for every new post. Widen it only when you mean to.</div>
+
+        <div class="switch-row">
+          <div><strong>AI-generated content disclosure</strong>
+          <p>Labels the post as AI-generated (<code>is_aigc: true</code>). Studio library videos are AI-generated, so this stays on.</p></div>
+          <label class="switch"><input type="checkbox" id="fAigc" checked><span class="track"></span></label>
+        </div>
+        <div id="aigcWarning"></div>
+
+        <div class="switch-row">
+          <div><strong>Allow comments</strong><p>Viewers can comment on this post.</p></div>
+          <label class="switch"><input type="checkbox" id="fComment" checked><span class="track"></span></label>
+        </div>
+        <div class="switch-row">
+          <div><strong>Allow Duet</strong><p>Other creators can Duet this video.</p></div>
+          <label class="switch"><input type="checkbox" id="fDuet"><span class="track"></span></label>
+        </div>
+        <div class="switch-row">
+          <div><strong>Allow Stitch</strong><p>Other creators can Stitch this video.</p></div>
+          <label class="switch"><input type="checkbox" id="fStitch"><span class="track"></span></label>
+        </div>
+
+        <label class="field" for="fWhen">Schedule (optional)</label>
+        <input type="datetime-local" id="fWhen">
+        <div class="hint">Leave empty to publish as soon as you confirm. A future time adds the post to the queue for that moment.</div>
+
+        <details style="margin-top:16px"><summary>Content Posting API payload preview</summary>
+          <pre class="payload" id="payloadPreview"></pre>
+        </details>
+
+        <div class="cta-row">
+          <button class="btn primary" id="publishBtn" type="button">Review &amp; Publish…</button>
+          <button class="btn" id="saveDraftBtn" type="button">Save draft</button>
+        </div>
+        <p class="hint">Publish opens a final summary first. The actual post is sent through TikTok's Content Posting API (<code>video.publish</code> / <code>video.upload</code>) to the connected account, only after you explicitly confirm that summary.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Activity log</h2>
+        <ul class="log" id="activityLog"></ul>
+        <button class="btn small ghost" id="clearLogBtn" type="button" style="margin-top:12px">Clear log</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h2 id="confirmTitle">Confirm this post</h2>
+    <p class="sub">Check everything. Nothing has been sent yet.</p>
+    <table class="summary" id="summaryTable"></table>
+    <div id="confirmAlert"></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
+      <input type="checkbox" id="confirmCheck" style="margin-top:5px">
+      <span>I reviewed this video, caption, privacy and disclosure, and I confirm publishing it to my connected TikTok account through the Content Posting API.</span>
+    </label>
+    <div class="cta-row">
+      <button class="btn primary" id="confirmPublishBtn" type="button" disabled>Confirm publish</button>
+      <button class="btn" id="cancelPublishBtn" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 Tapoot Studio · <a href="mailto:tapoot@proton.me">tapoot@proton.me</a></span>
+  <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

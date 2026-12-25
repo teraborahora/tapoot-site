@@ -1,82 +1,110 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tapoot Studio — أداة صنّاع المحتوى | Creator publishing studio</title>
-<meta name="description" content="Tapoot Studio helps creators prepare original short videos, review posting settings, schedule publication, and publish to their own TikTok accounts after explicit authorization.">
-<link rel="icon" href="assets/icon-1024.png"><link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapoot Studio — Create, review and publish original TikTok videos</title>
+<meta name="description" content="Tapoot Studio is a working web studio: connect your own TikTok account, pick or upload an original short video, edit its caption, set privacy and AI disclosure, schedule it, and publish through TikTok's official Content Posting API.">
+<link rel="stylesheet" href="style.css">
+<script>
+// TikTok OAuth returns to this site address; hand the result to the studio.
+if (/[?&](code|error)=/.test(location.search)) location.replace("app.html" + location.search);
+</script>
 </head>
 <body>
-<header class="nav wrap">
-<a class="brand" href="./"><img src="assets/icon-1024.png" alt=""><span>Tapoot Studio</span></a>
-<nav>
-<a href="#features" data-ar="المزايا" data-en="Features">المزايا</a>
-<a href="#how" data-ar="كيف يعمل؟" data-en="How it works">كيف يعمل؟</a>
-<a href="#control" data-ar="التحكم والأمان" data-en="Control & safety">التحكم والأمان</a>
-<a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
-<a href="terms.html" data-ar="الشروط" data-en="Terms">الشروط</a>
-<button id="lang" type="button">English</button>
-</nav></header>
-<main>
-<section class="hero wrap">
-<div>
-<p class="eyebrow" data-ar="مساحة نشر لصنّاع المحتوى المستقلين" data-en="A publishing workspace for independent creators">مساحة نشر لصنّاع المحتوى المستقلين</p>
-<h1 data-ar="جهّز فيديوك الأصلي، راجعه، وجدوله بثقة." data-en="Prepare your original video, review it, and schedule it with confidence.">جهّز فيديوك الأصلي، راجعه، وجدوله بثقة.</h1>
-<p class="lead" data-ar="يساعد Tapoot Studio صنّاع المحتوى على تجهيز فيديوهات قصيرة أصلية، ومراجعة العنوان وإعدادات النشر والإفصاحات، ثم النشر إلى حساب TikTok الخاص بهم بعد موافقتهم الصريحة عبر واجهات TikTok الرسمية." data-en="Tapoot Studio helps creators prepare original short videos, review captions, posting settings and disclosures, then publish to their own TikTok account after explicit authorization through TikTok's official APIs.">يساعد Tapoot Studio صنّاع المحتوى على تجهيز فيديوهات قصيرة أصلية، ومراجعة العنوان وإعدادات النشر والإفصاحات، ثم النشر إلى حساب TikTok الخاص بهم بعد موافقتهم الصريحة عبر واجهات TikTok الرسمية.</p>
-<div class="actions">
-<a class="button primary" id="connect" href="#status" data-ar="ربط حساب TikTok" data-en="Connect TikTok">ربط حساب TikTok</a>
-<a class="button" href="#how" data-ar="شاهد طريقة العمل" data-en="See how it works">شاهد طريقة العمل</a>
-</div>
-<p class="small" data-ar="لا نطلب كلمة سر TikTok أبداً. الربط يتم فقط عبر شاشة موافقة TikTok الرسمية." data-en="We never ask for your TikTok password. Connection happens only through TikTok's official consent screen.">لا نطلب كلمة سر TikTok أبداً. الربط يتم فقط عبر شاشة موافقة TikTok الرسمية.</p>
-</div>
-<div class="phone" aria-label="Tapoot Studio preview">
-<div class="phone-top"><img src="assets/icon-1024.png" alt=""><b>Tapoot Studio</b></div>
-<div class="video-card"><span class="play">▶</span><div><b data-ar="فيديو أصلي جاهز للمراجعة" data-en="Original video ready to review">فيديو أصلي جاهز للمراجعة</b><small>9:16 · 0:45</small></div></div>
-<label data-ar="العنوان والوسوم" data-en="Caption & hashtags">العنوان والوسوم</label><div class="field">#OriginalVideo #CreatorTools</div>
-<label data-ar="الخصوصية" data-en="Privacy">الخصوصية</label><div class="field muted" data-ar="اختر بنفسك — لا يوجد اختيار افتراضي" data-en="Choose yourself — no preselected default">اختر بنفسك — لا يوجد اختيار افتراضي</div>
-<div class="checks"><span>✓ AI disclosure</span><span>✓ Commercial disclosure</span><span>✓ Comments / Duet / Stitch</span></div>
-<button class="button primary wide" type="button" data-ar="مراجعة ثم جدولة" data-en="Review, then schedule">مراجعة ثم جدولة</button>
-</div>
-</section>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="logo-mark">▶</span> Tapoot Studio</a>
+  <nav>
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#library">Video library</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a class="btn primary small" href="app.html">Open Studio</a>
+  </nav>
+</div></header>
 
-<section id="features" class="section wrap">
-<h2 data-ar="كل ما يحتاجه صانع المحتوى قبل النشر" data-en="Everything a creator needs before posting">كل ما يحتاجه صانع المحتوى قبل النشر</h2>
-<div class="grid">
-<article><span>🎬</span><h3 data-ar="تجهيز الفيديو" data-en="Prepare the video">تجهيز الفيديو</h3><p data-ar="ارفع فيديو أصلياً أو محتوى تملك حق نشره، وراجع العنوان والوسوم قبل أي نشر." data-en="Upload an original video or content you are licensed to publish, and review the caption and hashtags before posting.">ارفع فيديو أصلياً أو محتوى تملك حق نشره، وراجع العنوان والوسوم قبل أي نشر.</p></article>
-<article><span>🗓️</span><h3 data-ar="جدولة واضحة" data-en="Clear scheduling">جدولة واضحة</h3><p data-ar="اختر موعد النشر بنفسك، وعدّل أو أوقف أو ألغِ أي منشور مجدول قبل موعده." data-en="Choose the publication time yourself, and edit, pause or cancel any scheduled post before it runs.">اختر موعد النشر بنفسك، وعدّل أو أوقف أو ألغِ أي منشور مجدول قبل موعده.</p></article>
-<article><span>🔐</span><h3 data-ar="موافقة رسمية" data-en="Official authorization">موافقة رسمية</h3><p data-ar="اربط حسابك عبر TikTok Login Kit. نعرض اسم الحساب المتصل لتتأكد من وجهة النشر." data-en="Connect through TikTok Login Kit. We show the connected account so you can confirm the destination.">اربط حسابك عبر TikTok Login Kit. نعرض اسم الحساب المتصل لتتأكد من وجهة النشر.</p></article>
-<article><span>⚙️</span><h3 data-ar="إعداداتك أنت" data-en="Your settings">إعداداتك أنت</h3><p data-ar="اختر الخصوصية والتعليقات وDuet وStitch والإفصاح عن الذكاء الاصطناعي والمحتوى التجاري." data-en="Choose privacy, comments, Duet, Stitch, AI-generated-content and commercial-content disclosures.">اختر الخصوصية والتعليقات وDuet وStitch والإفصاح عن الذكاء الاصطناعي والمحتوى التجاري.</p></article>
-<article><span>📊</span><h3 data-ar="حالة النشر" data-en="Publishing status">حالة النشر</h3><p data-ar="تابع حالة كل فيديو من الجدولة حتى اكتمال النشر أو ظهور سبب الرفض." data-en="Follow each video from scheduling to completed publication or a clear failure reason.">تابع حالة كل فيديو من الجدولة حتى اكتمال النشر أو ظهور سبب الرفض.</p></article>
-<article><span>🚫</span><h3 data-ar="لا تفاعل وهمي" data-en="No fake engagement">لا تفاعل وهمي</h3><p data-ar="لا متابعة ولا إعجاب ولا تعليق ولا رسائل آلية. الأداة للنشر المصرح به فقط." data-en="No automated follows, likes, comments or messages. The tool is only for authorized publishing.">لا متابعة ولا إعجاب ولا تعليق ولا رسائل آلية. الأداة للنشر المصرح به فقط.</p></article>
-</div></section>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">● Studio is live — open it and start working</span>
+      <h1>Create original short videos. <span class="grad">Publish them to your own TikTok.</span></h1>
+      <p class="lead">Tapoot Studio is a working web app for creators. Connect your TikTok account with TikTok Login Kit, choose a ready original video from the studio library or upload your own, write the caption and hashtags, choose who can see it, keep the AI-generated content disclosure on, schedule it — then publish through TikTok's official Content Posting API after your explicit confirmation.</p>
+      <p class="ar" dir="rtl" lang="ar">استوديو ويب يعمل الآن: اربط حساب TikTok الخاص بك، اختر فيديو أصلياً جاهزاً أو ارفع فيديوك، حرّر العنوان والوسوم والخصوصية وإفصاح الذكاء الاصطناعي، ثم انشر رسمياً بعد تأكيدك الصريح.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="app.html">Open Studio →</a>
+        <a class="btn" href="#how">See how publishing works</a>
+      </div>
+      <p class="hint">No TikTok password is ever asked for here. Sign-in happens on tiktok.com through official OAuth.</p>
+    </div>
+    <div class="phone" aria-label="Studio preview">
+      <div class="screen">
+        <div><span class="chip">720 × 1280</span><span class="chip">AI-generated · disclosed</span><span class="chip">SELF_ONLY draft</span></div>
+        <h3 style="margin:12px 0 4px">Flying Through a Crystal Forest</h3>
+        <p style="margin:0;color:#dbe4f5">A slow flight over glowing crystal trees. #dreamworlds #original</p>
+      </div>
+      <p class="hint" style="margin-top:14px">Inside the studio you review every post before anything is sent: caption, privacy, disclosure, schedule — then one explicit Publish confirmation.</p>
+      <a class="btn cyan" href="app.html" style="width:100%;justify-content:center">Open the working studio</a>
+    </div>
+  </div>
 
-<section id="how" class="section alt"><div class="wrap">
-<h2 data-ar="كيف يعمل Tapoot Studio؟" data-en="How Tapoot Studio works">كيف يعمل Tapoot Studio؟</h2>
-<ol class="steps">
-<li><b>1</b><div><h3 data-ar="اربط حسابك" data-en="Connect your account">اربط حسابك</h3><p data-ar="وافق على الصلاحيات في شاشة TikTok الرسمية: معلومات الحساب الأساسية ونشر الفيديو." data-en="Approve the scopes on TikTok's official screen: basic account information and video publishing.">وافق على الصلاحيات في شاشة TikTok الرسمية: معلومات الحساب الأساسية ونشر الفيديو.</p></div></li>
-<li><b>2</b><div><h3 data-ar="جهّز وراجع" data-en="Prepare and review">جهّز وراجع</h3><p data-ar="أضف الفيديو والعنوان، ثم اختر الخصوصية والإفصاحات وإعدادات التفاعل بنفسك." data-en="Add the video and caption, then choose privacy, disclosures and interaction settings yourself.">أضف الفيديو والعنوان، ثم اختر الخصوصية والإفصاحات وإعدادات التفاعل بنفسك.</p></div></li>
-<li><b>3</b><div><h3 data-ar="انشر أو جدوِل" data-en="Publish or schedule">انشر أو جدوِل</h3><p data-ar="لا يحدث النشر إلا بعد تأكيدك. يمكنك إيقاف الجدولة أو قطع الاتصال في أي وقت." data-en="Nothing posts until you confirm. Pause scheduling or disconnect at any time.">لا يحدث النشر إلا بعد تأكيدك. يمكنك إيقاف الجدولة أو قطع الاتصال في أي وقت.</p></div></li>
-</ol></div></section>
+  <section class="block" id="features">
+    <h2>What you can do in the studio today</h2>
+    <p class="sub">Every control below is live in <a href="app.html">app.html</a> — open it and try it in your browser.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🔗</div><h3>Connect TikTok officially</h3><p>One button builds the official TikTok OAuth authorization link (Login Kit) with scopes <code>user.info.basic</code>, <code>video.publish</code> and <code>video.upload</code>. You approve on tiktok.com; the studio receives the authorization result and shows your connection status.</p></div>
+      <div class="card"><div class="icon">🎬</div><h3>Ready original video library</h3><p>Seven finished original vertical videos (720×1280, with sound) are loaded in the studio, ready to select, caption and publish. Each one carries its AI-generated disclosure.</p></div>
+      <div class="card"><div class="icon">⬆️</div><h3>Upload your own video</h3><p>Pick a video file from your device, preview it instantly, and let the studio check its dimensions, duration and size against TikTok's vertical format before you post.</p></div>
+      <div class="card"><div class="icon">✍️</div><h3>Caption editor</h3><p>Edit the title, description and hashtags for every video. Drafts save automatically in your browser, so your work is still there when you return.</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>Privacy you control</h3><p>Every post starts as <strong>SELF_ONLY</strong> (private). You can widen it to friends, followers or everyone — the choice is yours, per post, before publishing.</p></div>
+      <div class="card"><div class="icon">🤖</div><h3>AI disclosure, on by default</h3><p>The AI-generated content label is switched on for studio videos and sends <code>is_aigc</code> with the post. Turning it off triggers a clear warning first.</p></div>
+      <div class="card"><div class="icon">🗓️</div><h3>Scheduling and queue</h3><p>Publish now or set a date and time. Scheduled posts sit in a visible queue you can cancel any time before they go out.</p></div>
+      <div class="card"><div class="icon">🧾</div><h3>Review before sending</h3><p>Publish always opens a final summary — account, video, caption, privacy, disclosure, timing — and nothing is sent until you explicitly confirm.</p></div>
+      <div class="card"><div class="icon">📋</div><h3>Activity log</h3><p>The studio records what you did — connections, edits, uploads, queue changes — so you can audit your own workflow at a glance.</p></div>
+    </div>
+  </section>
 
-<section id="control" class="section wrap split">
-<div><h2 data-ar="تحكم كامل في حسابك ومحتواك" data-en="Full control of your account and content">تحكم كامل في حسابك ومحتواك</h2>
-<p data-ar="يبقى المحتوى ملكاً لك. لا ننشر إلى حساب لم يوافق صاحبه، ولا نطلب كلمات السر، ونحفظ رموز التفويض مشفرة على خادم خلفي آمن — لا في الموقع العام ولا في متصفحك." data-en="Your content remains yours. We never post to an account without its owner's authorization, never ask for passwords, and store authorization tokens encrypted on a secure backend — never in the public website or your browser.">يبقى المحتوى ملكاً لك. لا ننشر إلى حساب لم يوافق صاحبه، ولا نطلب كلمات السر، ونحفظ رموز التفويض مشفرة على خادم خلفي آمن — لا في الموقع العام ولا في متصفحك.</p></div>
-<ul class="tick">
-<li data-ar="قطع اتصال TikTok في أي وقت" data-en="Disconnect TikTok at any time">قطع اتصال TikTok في أي وقت</li>
-<li data-ar="إيقاف أو إلغاء المنشورات المجدولة" data-en="Pause or cancel scheduled posts">إيقاف أو إلغاء المنشورات المجدولة</li>
-<li data-ar="طلب حذف حسابك وبياناتك" data-en="Request deletion of your account and data">طلب حذف حسابك وبياناتك</li>
-<li data-ar="محتوى أصلي أو مرخّص فقط" data-en="Original or licensed content only">محتوى أصلي أو مرخّص فقط</li>
-</ul></section>
+  <section class="block" id="how">
+    <h2>How publishing works</h2>
+    <p class="sub">Tapoot Studio publishes only to the TikTok account its owner connected, only the videos that owner reviewed, through TikTok's official APIs.</p>
+    <div class="grid steps">
+      <div class="card step"><b class="num">1</b><h3>Connect</h3><p>Click <strong>Connect TikTok</strong> in the studio and approve access on tiktok.com. The studio reads your basic profile (<code>user.info.basic</code>) to confirm the posting destination.</p></div>
+      <div class="card step"><b class="num">2</b><h3>Prepare</h3><p>Select a library video or upload your own. Edit caption and hashtags, choose privacy (private by default), keep AI disclosure on, and optionally schedule.</p></div>
+      <div class="card step"><b class="num">3</b><h3>Confirm</h3><p>Press Publish, read the final summary including the exact Content Posting API payload, and confirm explicitly. Nothing posts without this step.</p></div>
+      <div class="card step"><b class="num">4</b><h3>Post via Content Posting API</h3><p>The confirmed post is sent with <code>video.publish</code> / <code>video.upload</code>: creator info check, post initialization, video upload, then status tracking in the studio queue.</p></div>
+    </div>
+    <table>
+      <tr><th>Scope</th><th>Why the studio uses it</th></tr>
+      <tr><td>user.info.basic</td><td>Show which TikTok account is connected, so posts go to the right destination.</td></tr>
+      <tr><td>video.publish</td><td>Publish a video the account owner reviewed and confirmed, with the chosen privacy and AI disclosure.</td></tr>
+      <tr><td>video.upload</td><td>Upload the video file to TikTok as part of the confirmed post.</td></tr>
+    </table>
+    <p class="hint">The studio never follows, likes, comments or messages on your behalf, and never posts to an account whose owner did not connect it.</p>
+  </section>
 
-<section id="status" class="section wrap"><div class="notice">
-<h2 data-ar="حالة الإطلاق" data-en="Launch status">حالة الإطلاق</h2>
-<p data-ar="Tapoot Studio في مرحلة تجهيز الإطلاق ومراجعة تطبيق TikTok. لا ندّعي موافقة TikTok بعد، وقد يبقى النشر خاصاً حتى اكتمال مراجعة وتدقيق Content Posting API. للاستفسار أو طلب الوصول المبكر راسلنا." data-en="Tapoot Studio is preparing for launch and TikTok app review. We do not claim TikTok approval yet, and posting may remain private until Content Posting API review and audit are complete. Contact us for questions or early access.">Tapoot Studio في مرحلة تجهيز الإطلاق ومراجعة تطبيق TikTok. لا ندّعي موافقة TikTok بعد، وقد يبقى النشر خاصاً حتى اكتمال مراجعة وتدقيق Content Posting API. للاستفسار أو طلب الوصول المبكر راسلنا.</p>
-<a class="button primary" href="mailto:tapoot@proton.me">tapoot@proton.me</a>
-</div></section>
+  <section class="block" id="library">
+    <h2>The studio library</h2>
+    <p class="sub">Seven original AI-generated vertical videos, produced for Tapoot Studio and loaded in the app with captions, hashtags and disclosure ready to review:</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🌲</div><h3>Flying Through a Crystal Forest</h3><p>A calm flight between glowing crystal trees.</p></div>
+      <div class="card"><div class="icon">⭐</div><h3>Find the Five Golden Stars</h3><p>A hidden-object challenge for viewers.</p></div>
+      <div class="card"><div class="icon">🐱</div><h3>Moon Café Robot Cat</h3><p>A robot cat serves coffee on the moon.</p></div>
+      <div class="card"><div class="icon">⛵</div><h3>The Boat Above the Ocean</h3><p>A small boat sails across the sky.</p></div>
+      <div class="card"><div class="icon">🐙</div><h3>An Octopus Has Three Hearts</h3><p>A surprising animal fact, visualized.</p></div>
+      <div class="card"><div class="icon">🦊</div><h3>Fox Swordsman in the Rain</h3><p>A lone fox swordsman in a rainy street.</p></div>
+      <div class="card"><div class="icon">🌀</div><h3>The Impossible Staircase</h3><p>Stairs that climb forever, in a loop.</p></div>
+      <div class="card"><div class="icon">🎛️</div><h3>Open them in the studio</h3><p>Select, caption, schedule and publish from one dashboard.</p><p style="margin-top:12px"><a class="btn primary small" href="app.html">Open Studio</a></p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Built for honest, original content</h2>
+    <p class="sub">Tapoot Studio publishes original videos with AI disclosure, to the owner's own account, after human review of every post. It does not buy followers, automate engagement, copy other creators' videos, or promise reach or earnings. Read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+    <p class="ar" dir="rtl" lang="ar">محتوى أصلي مع إفصاح واضح عن الذكاء الاصطناعي، يُنشر إلى حساب صاحبه فقط بعد مراجعته وتأكيده كل منشور.</p>
+    <div class="cta-row"><a class="btn primary" href="app.html">Open Studio →</a></div>
+  </section>
 </main>
-<footer class="wrap">
-<span>© 2026 Tapoot Studio</span>
-<nav><a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a><a href="terms.html" data-ar="شروط الاستخدام" data-en="Terms of Service">شروط الاستخدام</a><a href="mailto:tapoot@proton.me" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></nav>
-</footer>
-<script src="assets/config.js"></script><script src="assets/app.js"></script>
-</body></html>
+
+<footer><div class="wrap">
+  <span>© 2026 Tapoot Studio · Contact: <a href="mailto:tapoot@proton.me">tapoot@proton.me</a></span>
+  <span><a href="app.html">Studio</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+</div></footer>
+</body>
+</html>
